@@ -1,0 +1,21 @@
+document.addEventListener("DOMContentLoaded", function () {
+
+  var game = new Chess();
+
+  var board = Chessboard('board', {
+    draggable: true,
+    position: 'start',
+    onDrop: function (source, target) {
+
+      var move = game.move({
+        from: source,
+        to: target,
+        promotion: 'q' // always promote to queen
+      });
+
+      // illegal move → return piece back
+      if (move === null) return 'snapback';
+    }
+  });
+
+});
